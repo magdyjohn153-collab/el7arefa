@@ -1,0 +1,57 @@
+name: Build el7arefa APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate signing keystore for Play Protect compatibility
+        run: |
+          keytool -genkeypair -v \
+            -keystore el7arefa-release.jks \
+            -alias el7arefa \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass el7arefa2026 -keypass el7arefa2026 \
+            -dname "CN=el7arefa, OU=GamingLounge, O=el7arefa, L=Cairo, S=Cairo, C=EG"
+
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon
+
+      - name: Zipalign & Sign APK (v2/v3 signatures)
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          $BUILD_TOOLS/zipalign -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk el7arefa-aligned.apk
+          $BUILD_TOOLS/apksigner sign \
+            --ks el7arefa-release.jks \
+            --ks-pass pass:el7arefa2026 \
+            --key-pass pass:el7arefa2026 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out el7arefa.apk \
+            el7arefa-aligned.apk
+          $BUILD_TOOLS/apksigner verify --print-certs el7arefa.apk
+
+      - name: Upload el7arefa.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: el7arefa-apk
+          path: el7arefa.apk
