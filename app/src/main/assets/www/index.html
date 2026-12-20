@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#060D21" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="el7arefa" />
+<title>el7arefa - Gaming Lounge</title>
+<style>
+  :root {
+    --bg-midnight: #060D21;
+    --bg-header: #08112A;
+    --bg-sidebar: #091330;
+    --bg-card-top: #0E1C42;
+    --bg-card-bot: #08112A;
+    --bg-card-inner: #0A1532;
+    --bg-input: #101E42;
+    --border-blue: #225CC4;
+    --electric-blue: #00A2FF;
+    --bright-blue: #1876FF;
+    --cyan: #26D2FF;
+    --green: #1AC660;
+    --red: #DA2A3E;
+    --pause-blue: #186EE8;
+    --slate: #3E4C70;
+    --purple: #B652FF;
+    --gold: #FFC61C;
+    --text-white: #F8FBFF;
+    --text-soft: #AEC4E8;
+    --text-muted: #748CB8;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-midnight);
+    color: var(--text-white);
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(180deg, #0A1638 0%, var(--bg-header) 100%);
+    border-bottom: 1.5px solid var(--border-blue);
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 4px 20px rgba(0, 12, 40, 0.7);
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #0E1C42, #060D21);
+    border: 1.5px solid var(--electric-blue);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 12px rgba(0, 162, 255, 0.45);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 20px; font-weight: 800; font-style: italic;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #FFFFFF 0%, #6CE0FF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub { font-size: 10px; color: var(--cyan); font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+  .clock-box { text-align: right; flex-shrink: 0; }
+  .clock-time { font-size: 14px; font-weight: 800; color: var(--text-white); line-height: 1.1; }
+  .clock-date { font-size: 10px; font-weight: 700; color: var(--cyan); }
+
+  /* Quick Action Row */
+  .quickbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 14px 4px;
+  }
+  .btn {
+    border: 1.5px solid var(--border-blue);
+    border-radius: 10px;
+    color: var(--text-white);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 13px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.1s, filter 0.15s, box-shadow 0.15s;
+    background: linear-gradient(180deg, #163274 0%, #0D204E 100%);
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-blue { background: linear-gradient(180deg, #1E82FF 0%, #0D4EC8 100%); border-color: #60C4FF; }
+  .btn-green { background: linear-gradient(180deg, #22D268 0%, #10843E 100%); border-color: #68F2A0; }
+  .btn-red { background: linear-gradient(180deg, #EC3B50 0%, #A61B2B 100%); border-color: #FF8290; }
+  .btn-pause { background: linear-gradient(180deg, #2278F2 0%, #104CA8 100%); border-color: #6EB0FF; }
+  .btn-slate { background: linear-gradient(180deg, #4B5B85 0%, #2C3756 100%); border-color: #7D90BE; }
+  .btn-purple { background: linear-gradient(180deg, #A248F0 0%, #6A22B0 100%); border-color: #D298FF; }
+  .btn-gold { background: linear-gradient(180deg, #FFC61C 0%, #D49000 100%); border-color: #FFE07D; color: #08112A; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* KPI Totals */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    padding: 8px 14px 10px;
+  }
+  .kpi {
+    background: linear-gradient(180deg, var(--bg-card-top), var(--bg-card-bot));
+    border: 1.5px solid var(--border-blue);
+    border-radius: 12px; padding: 9px 10px;
+    text-align: center;
+  }
+  .kpi-label { font-size: 10px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-val { font-size: 15px; font-weight: 800; margin-top: 2px; white-space: nowrap; }
+  .kpi-basic .kpi-val { color: var(--cyan); }
+  .kpi-drinks .kpi-val { color: #D594FF; }
+  .kpi-grand { border-color: var(--gold); box-shadow: 0 0 12px rgba(255,198,28,0.18); }
+  .kpi-grand .kpi-val { color: var(--gold); }
+
+  /* Main Container */
+  .main { padding: 4px 14px 86px; max-width: 1200px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Rooms Grid */
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 14px;
+  }
+  .room-card {
+    background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
+    border: 1.8px solid var(--border-blue);
+    border-radius: 16px;
+    padding: 13px;
+    box-shadow: 0 8px 24px rgba(0, 8, 30, 0.55);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .room-card.status-Active {
+    border-color: var(--green);
+    box-shadow: 0 0 20px rgba(26, 198, 96, 0.25);
+  }
+  .room-card.status-Paused {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(255, 198, 28, 0.22);
+  }
+  .room-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .room-identity { display: flex; align-items: center; gap: 10px; }
+  .room-title { font-size: 17px; font-weight: 800; color: var(--text-white); line-height: 1.1; }
+  .room-rate { font-size: 11px; color: var(--cyan); font-weight: 700; margin-top: 2px; }
+  .status-pill {
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.4px; border: 1px solid transparent;
+  }
+  .pill-Available { background: rgba(62,76,112,0.35); color: var(--text-soft); border-color: #4D6294; }
+  .pill-Active { background: rgba(26,198,96,0.2); color: #5CF29B; border-color: var(--green); }
+  .pill-Paused { background: rgba(255,198,28,0.18); color: #FFD966; border-color: var(--gold); }
+
+  .timer-box {
+    background: var(--bg-card-inner);
+    border: 1.2px solid rgba(34,92,196,0.6);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .timer-display {
+    font-size: 27px; font-weight: 800; letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-white);
+  }
+  .room-card.status-Active .timer-display { color: #67F5A3; }
+  .room-card.status-Paused .timer-display { color: #FFD966; }
+  .timer-cost { text-align: right; }
+  .timer-cost .lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+  .timer-cost .val { font-size: 16px; color: var(--cyan); font-weight: 800; }
+
+  .ctrl-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    margin-bottom: 10px;
+  }
+  .ctrl-grid .btn { padding: 9px 4px; font-size: 12px; border-radius: 9px; }
+
+  .drinks-section {
+    background: var(--bg-card-inner);
+    border: 1px solid rgba(34,92,196,0.45);
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-bottom: 9px;
+  }
+  .drinks-toggle {
+    width: 100%; background: none; border: none; color: #D79CFF;
+    font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; padding: 2px 0;
+  }
+  .drinks-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .drink-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px;
+    padding: 4px 6px; border-radius: 8px;
+    background: rgba(16, 30, 66, 0.7);
+  }
+  .drink-info { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .drink-name { font-weight: 700; color: var(--text-white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drink-price { font-size: 11px; color: var(--text-soft); }
+  .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border-blue);
+    background: var(--bg-input); color: var(--text-white); font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .qty-btn.plus { background: #1E4AA8; border-color: var(--electric-blue); }
+  .qty-num { min-width: 18px; text-align: center; font-weight: 800; font-size: 13px; color: var(--cyan); }
+
+  .room-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 6px; border-top: 1px dashed rgba(34,92,196,0.5);
+    font-size: 12px;
+  }
+  .rf-item { color: var(--text-soft); font-weight: 700; }
+  .rf-total { color: var(--gold); font-size: 15px; font-weight: 800; }
+
+  /* Panels / Cards */
+  .panel {
+    background: linear-gradient(180deg, var(--bg-card-top), var(--bg-card-bot));
+    border: 1.5px solid var(--border-blue);
+    border-radius: 15px; padding: 14px; margin-bottom: 14px;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .panel-title { font-size: 16px; font-weight: 800; color: var(--text-white); margin: 0; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+  th, td {
+    padding: 8px 9px; text-align: left;
+    border-bottom: 1px solid rgba(34,92,196,0.35);
+  }
+  th { color: var(--cyan); font-weight: 800; background: rgba(6,13,33,0.65); }
+  tr.week-hdr td {
+    background: rgba(0,162,255,0.16); color: var(--gold); font-weight: 800; font-size: 12px;
+    border-top: 1.5px solid var(--electric-blue);
+  }
+
+  /* Admin items */
+  .admin-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg-card-inner);
+    border: 1px solid rgba(34,92,196,0.5);
+    border-radius: 11px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .admin-row-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .admin-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  /* Form controls */
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
+  .input {
+    width: 100%; padding: 9px 11px; border-radius: 9px;
+    background: var(--bg-input); border: 1.4px solid var(--border-blue);
+    color: var(--text-white); font-size: 14px; outline: none;
+  }
+  .input:focus { border-color: var(--cyan); box-shadow: 0 0 8px rgba(38,210,255,0.3); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-soft); margin: 8px 0; cursor: pointer; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: var(--bg-sidebar);
+    border-top: 1.5px solid var(--border-blue);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(0, 8, 28, 0.75);
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 11px; font-weight: 700; padding: 6px 2px; border-radius: 10px; cursor: pointer;
+  }
+  .nav-btn.active { color: var(--cyan); background: rgba(0,162,255,0.14); }
+  .nav-icon { font-size: 18px; line-height: 1; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(2, 6, 18, 0.8);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto;
+    background: linear-gradient(180deg, #10204C 0%, #08112A 100%);
+    border: 1.8px solid var(--electric-blue);
+    border-radius: 16px; padding: 16px;
+    box-shadow: 0 12px 40px rgba(0, 120, 255, 0.28);
+  }
+  .modal-title { font-size: 17px; font-weight: 800; color: var(--text-white); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .receipt-box {
+    background: #060D21; border: 1px dashed var(--border-blue); border-radius: 10px;
+    padding: 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px; line-height: 1.55; color: #DCE8FF; white-space: pre-wrap; margin-bottom: 10px;
+  }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%);
+    background: #0E2354; border: 1.5px solid var(--cyan); color: #FFF;
+    padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    box-shadow: 0 6px 20px rgba(0, 162, 255, 0.35);
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  .summary-chip { font-size: 12px; font-weight: 700; color: var(--cyan); margin-top: 6px; }
+  .muted { color: var(--text-muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-logo" aria-hidden="true">
+      <svg width="26" height="18" viewBox="0 0 100 64" fill="none">
+        <path d="M18 12 L34 8 L66 8 L82 12 L95 40 L86 58 L73 54 L64 36 L36 36 L27 54 L14 58 L5 40 Z" fill="#00A2FF" fill-opacity="0.25" stroke="#26D2FF" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="34" cy="24" r="4" fill="#FFFFFF"/><circle cx="66" cy="24" r="4" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title" id="hdrBrand">el7arefa</div>
+      <div class="brand-sub">Gaming Lounge System</div>
+    </div>
+  </div>
+  <div class="clock-box">
+    <div class="clock-time" id="clockTime">--:--</div>
+    <div class="clock-date" id="clockDate">-- / -- / ----</div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- VIEW: ROOMS -->
+  <section id="view-rooms" class="view active">
+    <div class="quickbar">
+      <button class="btn btn-blue btn-sm" onclick="openRoomModal(null)">+ Add Room</button>
+      <button class="btn btn-purple btn-sm" onclick="openDrinkModal(null)">+ Add Drink</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi kpi-basic">
+        <div class="kpi-label">Play Time</div>
+        <div class="kpi-val" id="kpiBasic">EGP 0</div>
+      </div>
+      <div class="kpi kpi-drinks">
+        <div class="kpi-label">Drinks</div>
+        <div class="kpi-val" id="kpiDrinks">EGP 0</div>
+      </div>
+      <div class="kpi kpi-grand">
+        <div class="kpi-label">Grand Total</div>
+        <div class="kpi-val" id="kpiGrand">EGP 0</div>
+      </div>
+    </div>
+    <div class="rooms-grid" id="roomsGrid"></div>
+  </section>
+
+  <!-- VIEW: REPORTS -->
+  <section id="view-reports" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Reports &amp; Weekly Invoices</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-blue btn-sm" onclick="exportWeeklyTxt()">Export Weekly TXT</button>
+          <button class="btn btn-green btn-sm" onclick="exportWeeklyCsv()">Export Excel (CSV)</button>
+        </div>
+      </div>
+      <div class="summary-chip" id="reportSummary">Total Sessions: 0 | All-Time Revenue: EGP 0.00</div>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Week</th><th>Date</th><th>Invoice #</th><th>Room</th><th>Duration</th><th>Time</th><th>Drinks</th><th>Disc</th><th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="reportsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: ADMIN -->
+  <section id="view-admin" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Rooms Management</h2>
+        <button class="btn btn-blue btn-sm" onclick="openRoomModal(null)">+ Add New Room</button>
+      </div>
+      <div id="adminRoomsList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Drinks Management</h2>
+        <button class="btn btn-purple btn-sm" onclick="openDrinkModal(null)">+ Add New Drink</button>
+      </div>
+      <div id="adminDrinksList"></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title" style="margin-bottom:12px;">System Settings</h2>
+      <div class="row2">
+        <div class="field">
+          <label>Lounge Name</label>
+          <input class="input" id="setName" type="text" />
+        </div>
+        <div class="field">
+          <label>Currency</label>
+          <input class="input" id="setCurrency" type="text" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Default Hourly Rate</label>
+        <input class="input" id="setDefaultRate" type="number" step="0.5" min="0" />
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="setSound" /> Sound Alerts on Start / Stop
+      </label>
+      <button class="btn btn-blue" onclick="saveSettings()">Save Settings</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title" style="margin-bottom:12px;">Backup / Restore &amp; Password</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-green" onclick="backupJson()">Backup Data (JSON)</button>
+        <button class="btn btn-purple" onclick="document.getElementById('restoreFile').click()">Restore Data (JSON)</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreJson(event)" />
+      </div>
+      <div class="field">
+        <label>Change Admin PIN (default: 1234)</label>
+        <div style="display:flex; gap:8px;">
+          <input class="input" id="newPinInput" type="password" inputmode="numeric" placeholder="Enter new PIN" />
+          <button class="btn btn-gold" onclick="changePin()">Change</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: ABOUT -->
+  <section id="view-about" class="view">
+    <div class="panel" style="text-align:center; padding:26px 18px;">
+      <div style="font-size:28px; font-weight:800; font-style:italic; color:var(--cyan); margin-bottom:6px;">el7arefa</div>
+      <div class="muted" style="margin-bottom:16px;">Gaming Lounge Management System v4.0 (Android Edition)</div>
+      <div style="text-align:left; max-width:420px; margin:0 auto; font-size:13.5px; line-height:1.8; color:var(--text-soft);">
+        • Offline local storage with automatic live session recovery<br/>
+        • Start / Pause / Stop / Reset controls on every room<br/>
+        • Live play time &amp; drinks totals with invoice discounts<br/>
+        • Weekly-separated invoice archive (Sat &rarr; Fri) in TXT &amp; CSV<br/>
+        • Admin Panel protected by PIN (default: <strong style="color:var(--gold)">1234</strong>)<br/>
+        • Full JSON Backup &amp; Restore
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="rooms" onclick="switchTab('rooms')">
+    <span class="nav-icon">🎮</span><span>Rooms</span>
+  </button>
+  <button class="nav-btn" data-tab="reports" onclick="switchTab('reports')">
+    <span class="nav-icon">📊</span><span>Reports</span>
+  </button>
+  <button class="nav-btn" data-tab="admin" onclick="requestAdminTab()">
+    <span class="nav-icon">⚙️</span><span>Admin</span>
+  </button>
+  <button class="nav-btn" data-tab="about" onclick="switchTab('about')">
+    <span class="nav-icon">ℹ️</span><span>About</span>
+  </button>
+</nav>
+
+<!-- MODAL: INVOICE -->
+<div class="modal-backdrop" id="invoiceModal">
+  <div class="modal">
+    <h3 class="modal-title"><span>Invoice Checkout</span><button class="btn btn-sm btn-slate" onclick="closeModal('invoiceModal')">×</button></h3>
+    <div class="receipt-box" id="invoicePreview"></div>
+    <div class="field">
+      <label id="discountLabel">Discount (EGP)</label>
+      <input class="input" id="invoiceDiscount" type="number" min="0" step="0.5" value="0" oninput="refreshInvoicePreview()" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-slate" onclick="closeModal('invoiceModal')">Cancel</button>
+      <button class="btn btn-blue" onclick="downloadCurrentInvoiceTxt()">TXT</button>
+      <button class="btn btn-green" onclick="finalizeInvoice()">Save &amp; Finish</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ROOM -->
+<div class="modal-backdrop" id="roomModal">
+  <div class="modal">
+    <h3 class="modal-title"><span id="roomModalTitle">Add New Room</span><button class="btn btn-sm btn-slate" onclick="closeModal('roomModal')">×</button></h3>
+    <div class="field">
+      <label>Room Name</label>
+      <input class="input" id="rmName" type="text" />
+    </div>
+    <div class="field">
+      <label id="rmRateLabel">Price / Hour (EGP)</label>
+      <input class="input" id="rmRate" type="number" min="1" step="0.5" />
+    </div>
+    <label class="check-row">
+      <input type="checkbox" id="rmDark" /> Dark Controller Style
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-slate" onclick="closeModal('roomModal')">Cancel</button>
+      <button class="btn btn-blue" onclick="saveRoomModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DRINK -->
+<div class="modal-backdrop" id="drinkModal">
+  <div class="modal">
+    <h3 class="modal-title"><span id="drinkModalTitle">Add New Drink</span><button class="btn btn-sm btn-slate" onclick="closeModal('drinkModal')">×</button></h3>
+    <div class="field">
+      <label>Drink Name</label>
+      <input class="input" id="drName" type="text" />
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label id="drPriceLabel">Price (EGP)</label>
+        <input class="input" id="drPrice" type="number" min="0" step="0.5" />
+      </div>
+      <div class="field">
+        <label>Accent Color</label>
+        <input class="input" id="drColor" type="color" value="#00A2FF" style="height:40px; padding:3px;" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-slate" onclick="closeModal('drinkModal')">Cancel</button>
+      <button class="btn btn-purple" onclick="saveDrinkModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADMIN PIN -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal">
+    <h3 class="modal-title"><span>Admin Login</span><button class="btn btn-sm btn-slate" onclick="closeModal('pinModal')">×</button></h3>
+    <div class="field">
+      <label>Enter Admin PIN (default: 1234)</label>
+      <input class="input" id="pinInput" type="password" inputmode="numeric" onkeydown="if(event.key==='Enter')verifyPin()" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-slate" onclick="closeModal('pinModal')">Cancel</button>
+      <button class="btn btn-blue" onclick="verifyPin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'el7arefa_ps_v4_data';
+let data = loadData();
+let expandedDrinks = {};
+let editingRoomId = null;
+let editingDrinkId = null;
+let pendingInvoice = null;
+let adminUnlocked = false;
+
+function defaultData() {
+  return {
+    settings: { loungeName: 'el7arefa', currency: 'EGP', adminPin: '1234', defaultHourlyRate: 50, soundAlerts: true },
+    rooms: [
+      { id: 'rm01', name: 'Room 1', hourlyRate: 50, isDarkController: false },
+      { id: 'rm02', name: 'Room 2', hourlyRate: 60, isDarkController: true },
+      { id: 'rm03', name: 'Room 3', hourlyRate: 55, isDarkController: false },
+      { id: 'rm04', name: 'Room 4', hourlyRate: 65, isDarkController: true }
+    ],
+    drinks: [
+      { id: 'dr01', name: 'Cola', price: 20, accentHex: '#EF4444' },
+      { id: 'dr02', name: 'Water', price: 10, accentHex: '#38BDF8' },
+      { id: 'dr03', name: 'Orange Juice', price: 25, accentHex: '#FB923C' },
+      { id: 'dr04', name: 'Red Bull', price: 40, accentHex: '#6366F1' },
+      { id: 'dr05', name: 'Milk Shake', price: 30, accentHex: '#F472B6' }
+    ],
+    activeSessions: [],
+    invoices: []
+  };
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      normalizeData(obj);
+      recoverSessions(obj);
+      return obj;
+    }
+  } catch (e) {}
+  const fresh = defaultData();
+  saveDataObj(fresh);
+  return fresh;
+}
+
+function normalizeData(d) {
+  if (!d.settings) d.settings = defaultData().settings;
+  if (!d.settings.loungeName) d.settings.loungeName = 'el7arefa';
+  if (!d.settings.currency) d.settings.currency = 'EGP';
+  if (!d.settings.adminPin) d.settings.adminPin = '1234';
+  if (!Array.isArray(d.rooms) || d.rooms.length === 0) d.rooms = defaultData().rooms;
+  if (!Array.isArray(d.drinks) || d.drinks.length === 0) d.drinks = defaultData().drinks;
+  if (!Array.isArray(d.activeSessions)) d.activeSessions = [];
+  if (!Array.isArray(d.invoices)) d.invoices = [];
+}
+
+function recoverSessions(d) {
+  const now = Date.now();
+  d.activeSessions.forEach(s => {
+    if (!Array.isArray(s.drinkOrders)) s.drinkOrders = [];
+    if (s.status === 'Active' && s.lastTickMs) {
+      const elapsed = (now - s.lastTickMs) / 1000;
+      if (elapsed > 0 && elapsed < 43200) s.accumulatedSeconds += elapsed;
+      s.lastTickMs = now;
+    }
+  });
+}
+
+function saveDataObj(d) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch (e) {}
+}
+function saveData() { saveDataObj(data); }
+
+function getSession(roomId) {
+  let s = data.activeSessions.find(x => x.roomId === roomId);
+  if (!s) {
+    s = { roomId, status: 'Available', accumulatedSeconds: 0, startedAtIso: '', lastTickMs: 0, drinkOrders: [] };
+    data.activeSessions.push(s);
+  }
+  return s;
+}
+function getDrinkQty(s, drinkId) {
+  const f = (s.drinkOrders || []).find(x => x.drinkId === drinkId);
+  return f ? f.quantity : 0;
+}
+function setDrinkQty(s, drinkId, qty) {
+  if (qty < 0) qty = 0;
+  const idx = s.drinkOrders.findIndex(x => x.drinkId === drinkId);
+  if (idx >= 0) {
+    if (qty === 0) s.drinkOrders.splice(idx, 1);
+    else s.drinkOrders[idx].quantity = qty;
+  } else if (qty > 0) {
+    s.drinkOrders.push({ drinkId, quantity: qty });
+  }
+}
+
+function formatTime(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+function formatMoney(v) { return (Number(v) || 0).toFixed(2); }
+function formatShort(v) {
+  const n = Number(v) || 0;
+  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+}
+
+function getWeekKey(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = d.getDay(); // 0=Sun..6=Sat
+  const diffToSat = (day + 1) % 7;
+  const sat = new Date(d); sat.setDate(d.getDate() - diffToSat);
+  const startOfYear = new Date(sat.getFullYear(), 0, 1);
+  const days = Math.floor((sat - startOfYear) / 86400000);
+  const weekNum = Math.floor(days / 7) + 1;
+  return `${sat.getFullYear()}-W${String(weekNum).padStart(2, '0')}`;
+}
+function getWeekRange(isoDate) {
+  const dt = new Date(isoDate + 'T12:00:00');
+  if (isNaN(dt)) return '';
+  const diffToSat = (dt.getDay() + 1) % 7;
+  const start = new Date(dt); start.setDate(dt.getDate() - diffToSat);
+  const end = new Date(start); end.setDate(start.getDate() + 6);
+  const fmt = x => x.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  return `Sat ${fmt(start)} -> Fri ${fmt(end)}`;
+}
+
+function beep(freq = 660, dur = 0.08) {
+  if (!data.settings.soundAlerts) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq; osc.type = 'sine';
+    gain.gain.value = 0.08;
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function controllerSvg(isDark, status) {
+  const fill = isDark ? '#1A2642' : '#E8F0FF';
+  const stroke = status === 'Active' ? '#1AC660' : status === 'Paused' ? '#FFC61C' : '#00A2FF';
+  const btnFill = isDark ? '#60C4FF' : '#1876FF';
+  return `<svg width="46" height="30" viewBox="0 0 100 64" fill="none">
+    <path d="M18 12 L34 8 L66 8 L82 12 L95 40 L86 58 L73 54 L64 36 L36 36 L27 54 L14 58 L5 40 Z"
+      fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="33" cy="23" r="4.5" fill="${btnFill}"/>
+    <circle cx="67" cy="23" r="4.5" fill="${btnFill}"/>
+    <rect x="42" y="13" width="16" height="8" rx="3" fill="${stroke}" fill-opacity="0.45"/>
+  </svg>`;
+}
+
+function calcRoomCosts(room, session) {
+  const timeCost = (session.accumulatedSeconds / 3600) * room.hourlyRate;
+  let drinksCost = 0;
+  let drinksCount = 0;
+  const parts = [];
+  (session.drinkOrders || []).forEach(o => {
+    const dr = data.drinks.find(d => d.id === o.drinkId);
+    if (dr && o.quantity > 0) {
+      drinksCost += dr.price * o.quantity;
+      drinksCount += o.quantity;
+      parts.push(`${dr.name} x${o.quantity}`);
+    }
+  });
+  return { timeCost, drinksCost, drinksCount, total: timeCost + drinksCost, summary: parts.join(', ') };
+}
+
+function renderRooms() {
+  const cur = data.settings.currency;
+  document.getElementById('hdrBrand').textContent = data.settings.loungeName;
+  const grid = document.getElementById('roomsGrid');
+  let sumBasic = 0, sumDrinks = 0;
+
+  grid.innerHTML = data.rooms.map(r => {
+    const s = getSession(r.id);
+    const c = calcRoomCosts(r, s);
+    sumBasic += c.timeCost; sumDrinks += c.drinksCost;
+    const isExp = !!expandedDrinks[r.id];
+    const drinksHtml = isExp ? `<div class="drinks-list">
+      ${data.drinks.map(d => {
+        const q = getDrinkQty(s, d.id);
+        return `<div class="drink-row">
+          <div class="drink-info">
+            <span class="dot" style="background:${d.accentHex || '#00A2FF'}"></span>
+            <span class="drink-name">${escapeHtml(d.name)}</span>
+            <span class="drink-price">${cur} ${formatShort(d.price)}</span>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="adjDrink('${r.id}','${d.id}',-1)">−</button>
+            <span class="qty-num">${q}</span>
+            <button class="qty-btn plus" onclick="adjDrink('${r.id}','${d.id}',1)">+</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : '';
+
+    return `<div class="room-card status-${s.status}" id="card-${r.id}">
+      <div class="room-head">
+        <div class="room-identity">
+          ${controllerSvg(r.isDarkController, s.status)}
+          <div>
+            <div class="room-title">${escapeHtml(r.name)}</div>
+            <div class="room-rate">${cur} ${formatShort(r.hourlyRate)} / hr</div>
+          </div>
+        </div>
+        <span class="status-pill pill-${s.status}">${s.status}</span>
+      </div>
+      <div class="timer-box">
+        <div class="timer-display" id="tm-${r.id}">${formatTime(s.accumulatedSeconds)}</div>
+        <div class="timer-cost">
+          <div class="lbl">Time Cost</div>
+          <div class="val" id="tc-${r.id}">${cur} ${formatMoney(c.timeCost)}</div>
+        </div>
+      </div>
+      <div class="ctrl-grid">
+        <button class="btn btn-green" onclick="startRoom('${r.id}')" ${s.status==='Active'?'disabled':''}>Start</button>
+        <button class="btn btn-pause" onclick="pauseRoom('${r.id}')" ${s.status!=='Active'?'disabled':''}>Pause</button>
+        <button class="btn btn-red" onclick="stopRoom('${r.id}')" ${s.accumulatedSeconds===0 && c.drinksCount===0?'disabled':''}>Stop</button>
+        <button class="btn btn-slate" onclick="resetRoom('${r.id}')">Reset</button>
+      </div>
+      <div class="drinks-section">
+        <button class="drinks-toggle" onclick="toggleDrinks('${r.id}')">
+          <span>🍹 Drinks Order (${c.drinksCount} items • ${cur} ${formatShort(c.drinksCost)})</span>
+          <span>${isExp ? '▲' : '▼'}</span>
+        </button>
+        ${drinksHtml}
+      </div>
+      <div class="room-footer">
+        <span class="rf-item">Drinks: ${cur} ${formatMoney(c.drinksCost)}</span>
+        <span class="rf-total" id="rt-${r.id}">Total: ${cur} ${formatMoney(c.total)}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('kpiBasic').textContent = `${cur} ${formatShort(sumBasic)}`;
+  document.getElementById('kpiDrinks').textContent = `${cur} ${formatShort(sumDrinks)}`;
+  document.getElementById('kpiGrand').textContent = `${cur} ${formatShort(sumBasic + sumDrinks)}`;
+}
+
+function updateClockAndTicks() {
+  const now = new Date();
+  document.getElementById('clockTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('clockDate').textContent = `${String(now.getDate()).padStart(2,'0')} / ${String(now.getMonth()+1).padStart(2,'0')} / ${now.getFullYear()}`;
+
+  const cur = data.settings.currency;
+  const nowMs = Date.now();
+  let sumBasic = 0, sumDrinks = 0, changed = false;
+
+  data.rooms.forEach(r => {
+    const s = getSession(r.id);
+    if (s.status === 'Active') {
+      const dt = s.lastTickMs ? (nowMs - s.lastTickMs) / 1000 : 1;
+      if (dt > 0 && dt < 3600) s.accumulatedSeconds += dt;
+      s.lastTickMs = nowMs;
+      changed = true;
+    }
+    const c = calcRoomCosts(r, s);
+    sumBasic += c.timeCost; sumDrinks += c.drinksCost;
+    const tm = document.getElementById('tm-' + r.id);
+    const tc = document.getElementById('tc-' + r.id);
+    const rt = document.getElementById('rt-' + r.id);
+    if (tm) tm.textContent = formatTime(s.accumulatedSeconds);
+    if (tc) tc.textContent = `${cur} ${formatMoney(c.timeCost)}`;
+    if (rt) rt.textContent = `Total: ${cur} ${formatMoney(c.total)}`;
+  });
+
+  document.getElementById('kpiBasic').textContent = `${cur} ${formatShort(sumBasic)}`;
+  document.getElementById('kpiDrinks').textContent = `${cur} ${formatShort(sumDrinks)}`;
+  document.getElementById('kpiGrand').textContent = `${cur} ${formatShort(sumBasic + sumDrinks)}`;
+  if (changed) saveData();
+}
+
+function startRoom(id) {
+  const s = getSession(id);
+  if (!s.startedAtIso) s.startedAtIso = new Date().toISOString();
+  s.status = 'Active';
+  s.lastTickMs = Date.now();
+  saveData(); renderRooms(); beep(720, 0.08);
+}
+function pauseRoom(id) {
+  const s = getSession(id);
+  if (s.status === 'Active') {
+    const dt = s.lastTickMs ? (Date.now() - s.lastTickMs) / 1000 : 0;
+    if (dt > 0 && dt < 3600) s.accumulatedSeconds += dt;
+  }
+  s.status = 'Paused'; s.lastTickMs = 0;
+  saveData(); renderRooms(); beep(480, 0.08);
+}
+function resetRoom(id) {
+  const r = data.rooms.find(x => x.id === id);
+  const s = getSession(id);
+  if (s.accumulatedSeconds === 0 && s.drinkOrders.length === 0) return;
+  if (!confirm(`Reset ${r.name} session and clear drinks?`)) return;
+  s.status = 'Available'; s.accumulatedSeconds = 0; s.startedAtIso = ''; s.lastTickMs = 0; s.drinkOrders = [];
+  saveData(); renderRooms(); toast(`${r.name} reset`);
+}
+function toggleDrinks(id) { expandedDrinks[id] = !expandedDrinks[id]; renderRooms(); }
+function adjDrink(roomId, drinkId, delta) {
+  const s = getSession(roomId);
+  setDrinkQty(s, drinkId, getDrinkQty(s, drinkId) + delta);
+  saveData(); renderRooms();
+}
+
+function stopRoom(id) {
+  const r = data.rooms.find(x => x.id === id);
+  const s = getSession(id);
+  if (s.status === 'Active') pauseRoom(id);
+  const c = calcRoomCosts(r, s);
+  const now = new Date();
+  const startDt = s.startedAtIso ? new Date(s.startedAtIso) : now;
+  const invNo = String(now.getFullYear()).slice(2) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + String(data.invoices.length + 1).padStart(3,'0');
+  pendingInvoice = {
+    roomId: r.id,
+    invoiceNo: invNo,
+    roomName: r.name,
+    dateIso: now.toISOString().slice(0,10),
+    weekKey: getWeekKey(now),
+    startTime: startDt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+    endTime: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+    durationSeconds: Math.floor(s.accumulatedSeconds),
+    hourlyRate: r.hourlyRate,
+    timeCost: Number(c.timeCost.toFixed(2)),
+    drinksCost: Number(c.drinksCost.toFixed(2)),
+    discount: 0,
+    totalCost: Number(c.total.toFixed(2)),
+    drinksSummary: c.summary
+  };
+  document.getElementById('discountLabel').textContent = `Discount (${data.settings.currency})`;
+  document.getElementById('invoiceDiscount').value = '0';
+  refreshInvoicePreview();
+  document.getElementById('invoiceModal').classList.add('open');
+}
+
+function buildInvoiceText(inv) {
+  const cur = data.settings.currency;
+  const lines = [
+    '====================================',
+    `   ${data.settings.loungeName.toUpperCase()} - GAMING LOUNGE`,
+    '====================================',
+    `Invoice # : ${inv.invoiceNo}`,
+    `Date      : ${inv.dateIso} (${inv.weekKey})`,
+    `Room      : ${inv.roomName}`,
+    `Time      : ${inv.startTime} -> ${inv.endTime}`,
+    `Duration  : ${formatTime(inv.durationSeconds)}`,
+    `Rate/Hr   : ${cur} ${formatMoney(inv.hourlyRate)}`,
+    '------------------------------------',
+    `Time Cost   : ${cur} ${formatMoney(inv.timeCost)}`,
+    `Drinks Cost : ${cur} ${formatMoney(inv.drinksCost)}`
+  ];
+  if (inv.drinksSummary) lines.push(`Items       : ${inv.drinksSummary}`);
+  if (inv.discount > 0) lines.push(`Discount    : -${cur} ${formatMoney(inv.discount)}`);
+  lines.push('------------------------------------');
+  lines.push(`TOTAL DUE   : ${cur} ${formatMoney(inv.totalCost)}`);
+  lines.push('====================================');
+  return lines.join('\n');
+}
+
+function refreshInvoicePreview() {
+  if (!pendingInvoice) return;
+  const disc = Math.max(0, Number(document.getElementById('invoiceDiscount').value) || 0);
+  pendingInvoice.discount = disc;
+  pendingInvoice.totalCost = Math.max(0, Number((pendingInvoice.timeCost + pendingInvoice.drinksCost - disc).toFixed(2)));
+  document.getElementById('invoicePreview').textContent = buildInvoiceText(pendingInvoice);
+}
+
+function finalizeInvoice() {
+  if (!pendingInvoice) return;
+  const { roomId, ...rec } = pendingInvoice;
+  data.invoices.push(rec);
+  const s = getSession(roomId);
+  s.status = 'Available'; s.accumulatedSeconds = 0; s.startedAtIso = ''; s.lastTickMs = 0; s.drinkOrders = [];
+  saveData();
+  closeModal('invoiceModal');
+  pendingInvoice = null;
+  renderRooms(); renderReports(); beep(880, 0.12);
+  toast(`Invoice #${rec.invoiceNo} saved`);
+}
+
+function downloadCurrentInvoiceTxt() {
+  if (!pendingInvoice) return;
+  downloadText(`Invoice_${pendingInvoice.invoiceNo}.txt`, buildInvoiceText(pendingInvoice), 'text/plain;charset=utf-8');
+}
+
+/* Reports */
+function renderReports() {
+  const cur = data.settings.currency;
+  const sorted = [...data.invoices].sort((a, b) =>
+    (b.weekKey || '').localeCompare(a.weekKey || '') || (b.dateIso || '').localeCompare(a.dateIso || '') || (b.invoiceNo || '').localeCompare(a.invoiceNo || '')
+  );
+  let totalRev = 0;
+  let lastWeek = null;
+  let html = '';
+  sorted.forEach(inv => {
+    totalRev += Number(inv.totalCost) || 0;
+    if (inv.weekKey !== lastWeek) {
+      lastWeek = inv.weekKey;
+      html += `<tr class="week-hdr"><td colspan="9">Week ${escapeHtml(inv.weekKey)} — ${escapeHtml(getWeekRange(inv.dateIso))}</td></tr>`;
+    }
+    html += `<tr>
+      <td>${escapeHtml(inv.weekKey)}</td>
+      <td>${escapeHtml(inv.dateIso)}</td>
+      <td>#${escapeHtml(inv.invoiceNo)}</td>
+      <td>${escapeHtml(inv.roomName)}</td>
+      <td>${formatTime(inv.durationSeconds)}</td>
+      <td>${formatMoney(inv.timeCost)}</td>
+      <td>${formatMoney(inv.drinksCost)}</td>
+      <td>${formatMoney(inv.discount || 0)}</td>
+      <td style="color:var(--gold); font-weight:800;">${formatMoney(inv.totalCost)}</td>
+    </tr>`;
+  });
+  if (!sorted.length) html = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:20px;">No invoices recorded yet.</td></tr>`;
+  document.getElementById('reportsBody').innerHTML = html;
+  document.getElementById('reportSummary').textContent = `Total Sessions: ${data.invoices.length}  |  All-Time Revenue: ${cur} ${formatMoney(totalRev)}`;
+}
+
+function exportWeeklyTxt() {
+  const cur = data.settings.currency;
+  const sorted = [...data.invoices].sort((a, b) => (a.weekKey||'').localeCompare(b.weekKey||'') || (a.dateIso||'').localeCompare(b.dateIso||''));
+  let out = `########################################\n  ${data.settings.loungeName.toUpperCase()} - WEEKLY INVOICES LOG\n  Updated: ${new Date().toLocaleString()}\n########################################\n\n`;
+  let cw = null, wt = 0, wd = 0, wdisc = 0, wtot = 0, wc = 0, grand = 0;
+  const flush = () => {
+    if (!cw) return;
+    out += `----------------------------------------\nWEEK ${cw} TOTAL | Sessions: ${wc} | Time: ${formatMoney(wt)} | Drinks: ${formatMoney(wd)} | Disc: -${formatMoney(wdisc)} | NET: ${formatMoney(wtot)} ${cur}\n----------------------------------------\n\n`;
+  };
+  sorted.forEach(inv => {
+    if (inv.weekKey !== cw) {
+      flush(); cw = inv.weekKey; wt = wd = wdisc = wtot = wc = 0;
+      out += `>>> WEEK ${cw} | ${getWeekRange(inv.dateIso)} <<<\n`;
+    }
+    wc++; wt += inv.timeCost; wd += inv.drinksCost; wdisc += (inv.discount||0); wtot += inv.totalCost; grand += inv.totalCost;
+    out += `[${inv.dateIso}] #${inv.invoiceNo} | ${inv.roomName} | ${formatTime(inv.durationSeconds)} | Time:${formatMoney(inv.timeCost)} | Drinks:${formatMoney(inv.drinksCost)} | Disc:${formatMoney(inv.discount||0)} | TOTAL:${formatMoney(inv.totalCost)} ${cur}\n`;
+    if (inv.drinksSummary) out += `   Drinks: ${inv.drinksSummary}\n`;
+  });
+  flush();
+  out += `ALL-TIME GRAND TOTAL: ${formatMoney(grand)} ${cur} (${sorted.length} Sessions)\n`;
+  downloadText('All_Invoices_Weekly_Log.txt', out, 'text/plain;charset=utf-8');
+}
+
+function exportWeeklyCsv() {
+  const sorted = [...data.invoices].sort((a, b) => (a.weekKey||'').localeCompare(b.weekKey||'') || (a.dateIso||'').localeCompare(b.dateIso||''));
+  let csv = 'Week,Date,InvoiceNo,Room,Start,End,Duration,TimeCost,DrinksCost,Discount,Total,DrinksItems\n';
+  sorted.forEach(inv => {
+    csv += `${inv.weekKey},${inv.dateIso},${inv.invoiceNo},"${inv.roomName}",${inv.startTime},${inv.endTime},${formatTime(inv.durationSeconds)},${formatMoney(inv.timeCost)},${formatMoney(inv.drinksCost)},${formatMoney(inv.discount||0)},${formatMoney(inv.totalCost)},"${(inv.drinksSummary||'').replace(/"/g,"'")}"\n`;
+  });
+  downloadText('All_Invoices_Weekly_Log.csv', csv, 'text/csv;charset=utf-8');
+}
+
+/* Admin */
+function requestAdminTab() {
+  if (adminUnlocked) { switchTab('admin'); return; }
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinModal').classList.add('open');
+  setTimeout(() => document.getElementById('pinInput').focus(), 100);
+}
+function verifyPin() {
+  const val = document.getElementById('pinInput').value.trim();
+  if (val === String(data.settings.adminPin)) {
+    adminUnlocked = true; closeModal('pinModal'); switchTab('admin'); renderAdmin();
+  } else {
+    toast('Incorrect PIN');
+  }
+}
+
+function renderAdmin() {
+  const cur = data.settings.currency;
+  document.getElementById('adminRoomsList').innerHTML = data.rooms.map(r => `
+    <div class="admin-row">
+      <div class="admin-row-info">
+        ${controllerSvg(r.isDarkController, 'Available')}
+        <div>
+          <div style="font-weight:800;">${escapeHtml(r.name)}</div>
+          <div class="muted">${cur} ${formatShort(r.hourlyRate)} / hr</div>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-sm btn-blue" onclick="openRoomModal('${r.id}')">Edit</button>
+        <button class="btn btn-sm btn-red" onclick="deleteRoom('${r.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('adminDrinksList').innerHTML = data.drinks.map(d => `
+    <div class="admin-row">
+      <div class="admin-row-info">
+        <span class="dot" style="background:${d.accentHex||'#00A2FF'}; width:14px; height:14px;"></span>
+        <div>
+          <div style="font-weight:800;">${escapeHtml(d.name)}</div>
+          <div class="muted">${cur} ${formatShort(d.price)}</div>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-sm btn-blue" onclick="openDrinkModal('${d.id}')">Edit</button>
+        <button class="btn btn-sm btn-red" onclick="deleteDrink('${d.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('setName').value = data.settings.loungeName;
+  document.getElementById('setCurrency').value = data.settings.currency;
+  document.getElementById('setDefaultRate').value = data.settings.defaultHourlyRate;
+  document.getElementById('setSound').checked = !!data.settings.soundAlerts;
+}
+
+function openRoomModal(id) {
+  editingRoomId = id;
+  const r = id ? data.rooms.find(x => x.id === id) : null;
+  document.getElementById('roomModalTitle').textContent = r ? 'Edit Room' : 'Add New Room';
+  document.getElementById('rmRateLabel').textContent = `Price / Hour (${data.settings.currency})`;
+  document.getElementById('rmName').value = r ? r.name : `Room ${data.rooms.length + 1}`;
+  document.getElementById('rmRate').value = r ? r.hourlyRate : data.settings.defaultHourlyRate;
+  document.getElementById('rmDark').checked = r ? !!r.isDarkController : (data.rooms.length % 2 === 1);
+  document.getElementById('roomModal').classList.add('open');
+}
+function saveRoomModal() {
+  const name = document.getElementById('rmName').value.trim();
+  const rate = Math.max(1, Number(document.getElementById('rmRate').value) || 50);
+  const dark = document.getElementById('rmDark').checked;
+  if (!name) return toast('Enter room name');
+  if (editingRoomId) {
+    const r = data.rooms.find(x => x.id === editingRoomId);
+    if (r) { r.name = name; r.hourlyRate = rate; r.isDarkController = dark; }
+  } else {
+    data.rooms.push({ id: 'rm' + Date.now().toString(36), name, hourlyRate: rate, isDarkController: dark });
+  }
+  saveData(); closeModal('roomModal'); renderRooms(); if (adminUnlocked) renderAdmin();
+  toast('Room saved');
+}
+function deleteRoom(id) {
+  if (data.rooms.length <= 1) return toast('At least one room must stay');
+  const r = data.rooms.find(x => x.id === id);
+  if (!confirm(`Delete ${r.name}?`)) return;
+  data.rooms = data.rooms.filter(x => x.id !== id);
+  data.activeSessions = data.activeSessions.filter(s => s.roomId !== id);
+  saveData(); renderRooms(); renderAdmin(); toast('Room deleted');
+}
+
+function openDrinkModal(id) {
+  editingDrinkId = id;
+  const d = id ? data.drinks.find(x => x.id === id) : null;
+  document.getElementById('drinkModalTitle').textContent = d ? 'Edit Drink' : 'Add New Drink';
+  document.getElementById('drPriceLabel').textContent = `Price (${data.settings.currency})`;
+  document.getElementById('drName').value = d ? d.name : '';
+  document.getElementById('drPrice').value = d ? d.price : 20;
+  document.getElementById('drColor').value = d ? (d.accentHex || '#00A2FF') : '#00A2FF';
+  document.getElementById('drinkModal').classList.add('open');
+}
+function saveDrinkModal() {
+  const name = document.getElementById('drName').value.trim();
+  const price = Math.max(0, Number(document.getElementById('drPrice').value) || 0);
+  const accentHex = document.getElementById('drColor').value;
+  if (!name) return toast('Enter drink name');
+  if (editingDrinkId) {
+    const d = data.drinks.find(x => x.id === editingDrinkId);
+    if (d) { d.name = name; d.price = price; d.accentHex = accentHex; }
+  } else {
+    data.drinks.push({ id: 'dr' + Date.now().toString(36), name, price, accentHex });
+  }
+  saveData(); closeModal('drinkModal'); renderRooms(); if (adminUnlocked) renderAdmin();
+  toast('Drink saved');
+}
+function deleteDrink(id) {
+  const d = data.drinks.find(x => x.id === id);
+  if (!confirm(`Delete ${d.name}?`)) return;
+  data.drinks = data.drinks.filter(x => x.id !== id);
+  saveData(); renderRooms(); renderAdmin(); toast('Drink deleted');
+}
+
+function saveSettings() {
+  data.settings.loungeName = document.getElementById('setName').value.trim() || 'el7arefa';
+  data.settings.currency = document.getElementById('setCurrency').value.trim() || 'EGP';
+  data.settings.defaultHourlyRate = Math.max(1, Number(document.getElementById('setDefaultRate').value) || 50);
+  data.settings.soundAlerts = document.getElementById('setSound').checked;
+  saveData(); renderRooms(); renderReports(); renderAdmin(); toast('Settings saved');
+}
+function changePin() {
+  const np = document.getElementById('newPinInput').value.trim();
+  if (np.length < 4) return toast('PIN must be at least 4 digits');
+  data.settings.adminPin = np;
+  document.getElementById('newPinInput').value = '';
+  saveData(); toast('Admin PIN updated');
+}
+function backupJson() {
+  const fname = `el7arefa_backup_${new Date().toISOString().slice(0,10)}.json`;
+  downloadText(fname, JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+}
+function restoreJson(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      normalizeData(obj);
+      data = obj; saveData(); renderRooms(); renderReports(); renderAdmin();
+      toast('Backup restored successfully');
+    } catch (e) { toast('Invalid JSON backup file'); }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+function downloadText(filename, content, mime) {
+  if (window.AndroidBridge && window.AndroidBridge.saveFile) {
+    window.AndroidBridge.saveFile(filename, content, mime);
+    return;
+  }
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast(`Downloaded ${filename}`);
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  if (name === 'reports') renderReports();
+  if (name === 'admin') renderAdmin();
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+renderRooms();
+updateClockAndTicks();
+setInterval(updateClockAndTicks, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.El7arefa" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bg_midnight</item>
+        <item name="android:statusBarColor">@color/bg_header</item>
+        <item name="android:navigationBarColor">@color/bg_midnight</item>
+        <item name="android:colorAccent">@color/electric_blue</item>
+    </style>
+</resources>
